@@ -16,7 +16,7 @@ jobs:
           TAG: ${{ github.event.release.tag_name }}
         run: |
           set -eu
-          gh release download ${TAG:+"$TAG"}
+          gh release download ${TAG:+"$TAG"} --pattern '*'
           sha256sum --check SHA256SUMS
           for file in *.zip; do unzip -tq "$file"; done
           tar tzf dsh-speak-human-*.tgz

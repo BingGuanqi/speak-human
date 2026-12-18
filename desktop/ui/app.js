@@ -172,11 +172,24 @@ modes.forEach((name,i) => {
   $('modes').append(b)
 })
 function insert(text) {
+  lastQuick = null
   source.value = text
   source.scrollTop = 0
   reset()
 }
+let lastQuick = null
 window.receive = m => {
+  if (m.action === 'quick') {
+    if (active || document.querySelector('dialog[open]') || (source.value && source.value !== lastQuick && source.value !== m.text)) {
+      $('notice').textContent = '请先完成当前操作或清空原文，再重新划词。'
+      return
+    }
+    choose(0)
+    insert(m.text)
+    lastQuick = m.text
+    go.click()
+    return
+  }
   if (['routes','tested','settingsError'].includes(m.action)) return settingsMessage(m)
   if (m.action === 'insert') {
     if(panel.open) panel.close()
@@ -191,6 +204,7 @@ window.receive = m => {
   else if (m.action === 'clear') {
     document.querySelectorAll('dialog[open]').forEach(d => d.close())
     pending = null
+    lastQuick = null
     source.value = ''
     $('reader').selectedIndex = 0
     choose(0)
@@ -217,7 +231,7 @@ $('replace').onsubmit = e => {
   $('replace').close()
 }
 $('replace').oncancel = () => { pending = null }
-source.oninput = reset
+source.oninput = () => { lastQuick = null; reset() }
 $('reader').onchange = reset
 $('paste').onclick = () => send('paste')
 $('clear').onclick = () => { insert(''); source.focus() }

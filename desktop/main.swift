@@ -56,6 +56,8 @@ final class Controller: NSObject, NSApplicationDelegate, WKScriptMessageHandler,
         decisionHandler(url?.isFileURL == true && url?.lastPathComponent == "index.html" ? .allow : .cancel)
     }
 
+    lazy var bubble = SelectionBubble(submit:{ [weak self] in self?.accept($0,quick:true) },
+        error:{ [weak self] in self?.show(); self?.notice($0) })
     func menus() {
         let bar = NSMenu()
         let main = bar.addItem(withTitle:"Speak Human",action:nil,keyEquivalent:"")
@@ -78,6 +80,7 @@ final class Controller: NSObject, NSApplicationDelegate, WKScriptMessageHandler,
         for (name,action) in [("打开 Speak Human",#selector(show)),("从剪贴板读取",#selector(paste)),("退出",#selector(quit))] {
             menu.addItem(withTitle:name,action:action,keyEquivalent:"").target = self
         }
+        bubble.install(menu)
         status.menu = menu
     }
 
@@ -111,11 +114,11 @@ final class Controller: NSObject, NSApplicationDelegate, WKScriptMessageHandler,
         web.callAsyncJavaScript("window.receive(message)",arguments:["message":data],in:nil,in:.page,completionHandler:nil)
     }
     func notice(_ text:String) { post(["action":"notice","text":text]) }
-    func accept(_ text:String?) {
+    func accept(_ text:String?,quick:Bool = false) {
         show()
         guard let text = text, !text.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty else { notice("没有读到文字，请先复制一段文字。"); return }
         guard text.utf16.count <= 24000 else { notice("超过 24,000 个字符，请分段选取。"); return }
-        post(["action":"insert","text":text])
+        post(["action":quick ? "quick" : "insert","text":text])
     }
     @objc func paste() { accept(NSPasteboard.general.string(forType:.string)) }
     @objc func explainSelection(_ pboard:NSPasteboard,userData:String?,error:AutoreleasingUnsafeMutablePointer<NSString>) {

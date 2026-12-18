@@ -14,7 +14,7 @@ cp skills/speak-human/SKILL.md "$contents/Resources/"
 swift desktop/Icon.swift
 iconutil -c icns build/AppIcon.iconset -o "$contents/Resources/AppIcon.icns"
 swiftc desktop/Bridge.swift -o "$contents/MacOS/Bridge"
-swiftc desktop/Routes.swift desktop/Direct.swift desktop/main.swift desktop/Engine.swift -o "$contents/MacOS/SpeakHuman"
+swiftc desktop/Routes.swift desktop/Direct.swift desktop/Selection.swift desktop/main.swift desktop/Engine.swift -o "$contents/MacOS/SpeakHuman"
 codesign --force --deep --sign - "$app"
 codesign --verify --deep --strict "$app"
 printf '已构建 %s\n' "$app"

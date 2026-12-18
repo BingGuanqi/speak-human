@@ -54,7 +54,9 @@ dsh plugin --profile web add ./dsh-speak-human-0.3.0.tgz --ignore-scripts
 
 ## 在 Mac 上用
 
-打开 `build/Speak Human.app`，复制一段文字后按 **⌥ ⇧ V**。检查原文，按 **⌘ ↵** 开始解释。也支持 **⌥ ⇧ S** 直接划词、macOS 服务和 Chrome 右键菜单。
+打开 `build/Speak Human.app`，在系统设置 → 隐私与安全性 → 辅助功能中允许 Speak Human。回到 Codex 拖选文字，点击旁边的 **说人话** 浮动按钮，直接用桌面版当前线路解释。这个按钮由 Mac App 提供，单独安装 Skill 或插件不会显示。无法直接读取选区时会尝试复制，可能替换剪贴板。
+
+也可以复制一段文字后按 **⌥ ⇧ V**。检查原文，按 **⌘ ↵** 开始解释。也支持 **⌥ ⇧ S** 直接划词、macOS 服务和 Chrome 右键菜单。
 
 首次从源码运行先执行 `./build.command`。右上角「模型与线路」可配置 Codex、Claude Code、AGY 和自定义 OpenAI 兼容接口，多个模型用逗号分隔，主窗口按 ⌘ ⌥ 1 至 9 快速切换，提交前请去掉敏感内容。[查看桌面版与浏览器插件说明](desktop/README.md)
 

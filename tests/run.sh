@@ -2,6 +2,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ./build.command
+swiftc desktop/Selection.swift tests/BubbleTests.swift -o build/bubble-test
+build/bubble-test
 swiftc desktop/Routes.swift desktop/Direct.swift desktop/Engine.swift tests/EngineTests.swift -o build/engine-test
 build/engine-test
 swiftc desktop/Routes.swift desktop/Direct.swift desktop/Engine.swift tests/RouteTests.swift -o build/route-test

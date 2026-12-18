@@ -2,11 +2,11 @@
 
 看完 Agent 的长回复，知道出了什么事、证据够不够、下一步轮到谁。
 
-> **对方发来**  
+> **对方发来**<br>
 > 服务端 access log 显示 HTTP 200，故判定客户端渲染异常。请提供同一 request_id 的客户端最后三帧。
 
-> **我需要做什么？**  
-> 找到这次请求的编号，把客户端收到的最后三条数据发给对方。  
+> **我需要做什么？**<br>
+> 找到这次请求的编号，把客户端收到的最后三条数据发给对方。<br>
 > 对方怀疑客户端显示出了问题。服务端记录了 200，只能说明它返回了成功状态，无法证明消息完整到达客户端。先对一下两边最后收到和发出的内容，再判断问题出在哪。
 
 ## 快速安装
@@ -34,6 +34,8 @@ codex plugin add speak-human@bingguanqi-speak-human
 claude plugin marketplace add https://github.com/BingGuanqi/speak-human.git
 claude plugin install speak-human@bingguanqi-speak-human
 ```
+
+如果 HTTPS 克隆超时，且已配置 GitHub SSH 密钥，可把上面第一条命令中的仓库地址换成 `git@github.com:BingGuanqi/speak-human.git`。第二条命令保持不变。
 
 **DSH**（需要 pnpm，ACP 用户把 web 换成 acp）
 

@@ -1,0 +1,23 @@
+name: Verify release downloads
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and verify public packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -eu
+          gh release download ${TAG:+"$TAG"}
+          sha256sum --check SHA256SUMS
+          for file in *.zip; do unzip -tq "$file"; done
+          tar tzf dsh-speak-human-*.tgz
+          jq -e '.format == "open-mirror-plugin"' speak-human.ommplugin

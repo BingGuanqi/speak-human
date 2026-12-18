@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Speak Human · 说人话",
+  "description": "把选中的内容送到本机 Speak Human，确认后再解释。",
+  "version": "0.1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAquLmdvoKkXXsui4BsPLDCVVZ1Sz8YXv8Hq7NoyklDaZFpyOhRYUsu0rYnU26JKuc92T5nqcSdRiNkl4l7JKZGnVWoTV91H64K/Y7kNIJsswWj/eyFHTiAYEc6XwQlHssbhpHySF2U7A3mGswg/ChSihES3x9DUCpJzllMuQW+vKXHoDACTQLESshl0pywA8JkVNpPPVLq6WahLNpfiV1ukg9Z2w8dhmIvvmKUIHW8E9bPG1kFOsWy+Z+q/PIahuCD0ABsBmjwR2Diq1NwNH2vC9Z+06LThpv43z6cxP4XyHd83hPBNFnjzRv0N2nSCUKpvbKM+bJRsq7/P73xfLXHQIDAQAB",
+  "icons": {"16":"icon16.png","48":"icon48.png","128":"icon128.png"},
+  "permissions": ["nativeMessaging","contextMenus","activeTab","scripting"],
+  "action": {"default_title":"把选中文字送到 Speak Human"},
+  "background": {"service_worker":"background.js"},
+  "commands":{"_execute_action":{"suggested_key":{"default":"Alt+Shift+H"},"description":"发送选中文字到桌面预览"}}
+}

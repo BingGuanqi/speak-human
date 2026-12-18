@@ -1,0 +1,8 @@
+{
+  "name": "speak-human",
+  "version": "0.3.0",
+  "description": "把技术消息讲成人话，区分证据、决策和待办。",
+  "author": {
+    "name": "Speak Human"
+  }
+}

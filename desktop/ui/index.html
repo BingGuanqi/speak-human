@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speak Human</title>
+<link rel="stylesheet" href="style.css">
+<header><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#206850"/><path d="M10 13h20M10 20h14M10 27h5l4 4 5-5" stroke="#fff" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><b>Speak Human</b><span>说人话</span></div><select id="route" aria-label="当前线路"><option value="codex">Codex · HTTPS</option></select><button id="settings">模型与线路</button><button id="help">使用指南　⌘ /</button></header>
+<main>
+<div class="quick"><strong>快速切换</strong><div id="channels" role="group" aria-label="模型通道"></div></div>
+<nav aria-label="解释方式"><div id="modes"></div><select id="reader" aria-label="读者"><option>通用</option><option>开发</option><option>产品</option><option>非技术读者</option></select></nav>
+<div class="pair">
+<section><div class="bar"><h2>原文</h2><button id="paste">从剪贴板粘贴</button><button id="clear">清空</button></div>
+<textarea id="source" aria-label="原文" spellcheck="false" placeholder="粘贴一段 Agent 回复、评审意见或日志…"></textarea>
+<div class="foot"><button id="example">试试示例</button><small id="count"></small></div></section>
+<section class="answer"><div class="bar"><h2 id="title">人话</h2><button id="copy" disabled>复制结果</button></div>
+<div id="output" tabindex="0" aria-live="polite"></div>
+<div class="foot"><small id="status" role="status"></small><button id="go">解释　⌘ ↵</button></div></section>
+</div>
+<footer><span id="notice">点击解释才会把原文发送给 Codex</span><span id="keys">⌥ ⇧ S　划词　　 ⌥ ⇧ V　剪贴板</span></footer>
+</main>
+<dialog id="panel">
+<form id="config" autocomplete="off">
+<div class="row"><h2>模型与线路</h2><button type="button" id="dismiss">关闭</button></div>
+<div class="row"><select id="profile" aria-label="编辑线路"></select><button type="button" id="add">＋ 新建线路</button></div>
+<label id="nameRow">线路名<input id="label" maxlength="40" placeholder="例如 本机推理"></label>
+<label>连接方式<select id="kind"></select></label>
+<label id="urlRow">接口地址<input id="url" type="url" spellcheck="false" placeholder="https://example.com/v1"></label>
+<label>模型 ID 列表<input id="model" spellcheck="false"></label>
+<small>多个模型用逗号分隔，保存后可在主窗口直接切换。</small>
+<div id="auth">
+<label>API Key<input id="secret" type="password" autocomplete="new-password"></label>
+<div class="row"><label><input type="checkbox" id="stream"> 流式输出</label><label id="forgetRow"><input type="checkbox" id="forget"> 删除已存密钥</label></div>
+</div>
+<p id="hint"></p>
+<div class="row"><button id="remove" type="button">删除线路</button><button id="probe" type="button">测试连接</button><button id="save">保存并使用</button></div>
+<small role="status" id="feedback"></small>
+</form></dialog>
+<dialog id="guide"><button id="close">关闭</button><h2>使用指南</h2>
+<p><b>⌥ ⇧ S　读取选中文字</b><br>先在其他应用选中文字，再按快捷键。需要在系统设置的「隐私与安全性 → 辅助功能」允许 Speak Human。部分应用不支持直接读取。</p>
+<p><b>⌥ ⇧ V　读取剪贴板</b><br>先复制文字再按快捷键。也可以选中文字，从应用的「服务」菜单打开「用 Speak Human 解释」。</p>
+<p><b>⌘ ⌥ 1 – 9　切换通道　　⌘ 1 – 6　切换方式　　⌘ ↵　解释</b><br>检查并移除敏感信息后再提交。每次只发送当前原文和所选解释要求，不附带上次回答。使用当前选中的线路，可能消耗额度。</p>
+<p>本工具不保存历史。关窗清空本次内容，菜单栏仍可唤起。⌘ Q 完全退出。</p>
+<button id="access">打开辅助功能设置</button></dialog>
+<dialog id="replace"><h2>替换当前原文？</h2><p>替换会清除已有解释，并停止正在进行的请求。</p><form method="dialog"><button value="no" autofocus>保留当前内容</button><button value="yes">替换</button></form></dialog>
+<script src="app.js"></script></html>

@@ -1,0 +1,15 @@
+{
+  "name": "speak-human",
+  "version": "0.3.0",
+  "description": "把技术消息讲成人话，区分证据、决策和待办。",
+  "author": {
+    "name": "Speak Human"
+  },
+  "interface": {
+    "displayName": "Speak Human · 说人话",
+    "shortDescription": "把技术消息讲成人话，区分证据、决策和待办。",
+    "category": "Productivity",
+    "defaultPrompt": "用说人话解释上面的技术回复，我需要做什么？"
+  },
+  "skills": "./skills/"
+}

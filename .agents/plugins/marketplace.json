@@ -1,0 +1,20 @@
+{
+  "name": "bingguanqi-speak-human",
+  "interface": {
+    "displayName": "Speak Human"
+  },
+  "plugins": [
+    {
+      "name": "speak-human",
+      "source": {
+        "source": "local",
+        "path": "./plugins/speak-human"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

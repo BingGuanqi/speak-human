@@ -1,0 +1,13 @@
+{
+  "name": "bingguanqi-speak-human",
+  "owner": {
+    "name": "Speak Human"
+  },
+  "plugins": [
+    {
+      "name": "speak-human",
+      "source": "./plugins/speak-human",
+      "description": "把技术消息讲成人话，区分证据、决策和待办。"
+    }
+  ]
+}

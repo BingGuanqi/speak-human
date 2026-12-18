@@ -6,6 +6,23 @@ import AppKit
         let bubble = SelectionBubble(submit:{_ in fatalError()},error:{_ in fatalError()})
         precondition(bubble.panel.styleMask.contains(.nonactivatingPanel))
         precondition(bubble.button.attributedTitle.string == "说人话")
+        let button = bubble.button
+        let bitmap = button.bitmapImageRepForCachingDisplay(in:button.bounds)!
+        button.cacheDisplay(in:button.bounds,to:bitmap)
+        try! bitmap.representation(using:.png,properties:[:])!.write(to:URL(fileURLWithPath:"build/bubble.png"))
+        // Measure the rendered foreground, including the symbol's internal padding.
+        let scale = CGFloat(bitmap.pixelsWide)/button.bounds.width
+        let ink = (0..<bitmap.pixelsWide).filter { x in
+            (0..<bitmap.pixelsHigh).contains { y in
+                guard let c = bitmap.colorAt(x:x,y:y)?.usingColorSpace(.sRGB) else { return false }
+                return c.alphaComponent > 0.5 && c.redComponent > 0.7
+            }
+        }
+        let left = CGFloat(ink.first!)/scale
+        let right = CGFloat(bitmap.pixelsWide-1-ink.last!)/scale
+        let gap = CGFloat(zip(ink,ink.dropFirst()).map { $1-$0-1 }.max()!)/scale
+        print("Rendered padding and icon gap (pt)",left,right,gap)
+        precondition(abs(left-right) <= 2 && left >= 12 && (4...10).contains(gap))
         precondition(bubble.button.acceptsFirstMouse(for:nil))
         precondition(!SelectionBubble.triggered(.zero,NSPoint(x:2,y:1),1))
         precondition(SelectionBubble.triggered(.zero,.zero,2))

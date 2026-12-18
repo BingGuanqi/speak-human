@@ -85,7 +85,7 @@ func reply(_ request:[String:Any]) {
     switch method {
     case "initialize":
         response["result"] = ["protocolVersion":"2025-06-18","capabilities":["tools":[String:String]()],
-                              "serverInfo":["name":"speak-human-selection","version":"0.4.0"]]
+                              "serverInfo":["name":"speak-human-selection","version":"0.4.1"]]
         if timer == nil {
             acquire()
             timer = Timer.scheduledTimer(withTimeInterval:2,repeats:true){ _ in acquire() }

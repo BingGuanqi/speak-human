@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "speak-human",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "在 macOS 的 Codex 中划词点击「说人话」。包含随会话启动的本地辅助进程。",
   "author": {
     "name": "Speak Human"

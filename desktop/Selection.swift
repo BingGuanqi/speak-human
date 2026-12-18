@@ -1,6 +1,24 @@
 import AppKit
 
 final class SelectionButton: NSButton {
+    private let symbol = NSImage(systemSymbolName:"text.bubble",accessibilityDescription:nil)?
+        .withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize:13,weight:.medium)
+            .applying(.init(paletteColors:[.white])))
+
+    override func draw(_ dirtyRect:NSRect) {
+        let title = attributedTitle
+        let size = title.size()
+        let icon = symbol?.size ?? .zero
+        let gap:CGFloat = symbol == nil ? 0 : 6
+        let left = bounds.midX - (icon.width + gap + size.width) / 2
+        let fill = NSColor(srgbRed:0.08,green:0.29,blue:0.79,alpha:1)
+        (isHighlighted ? fill.shadow(withLevel:0.2) ?? fill : fill).setFill()
+        NSBezierPath(roundedRect:bounds,xRadius:12,yRadius:12).fill()
+        symbol?.draw(in:NSRect(x:left,y:bounds.midY-icon.height/2,width:icon.width,height:icon.height),
+                     from:.zero,operation:.sourceOver,fraction:1,respectFlipped:true,hints:nil)
+        title.draw(at:NSPoint(x:left+icon.width+gap,y:bounds.midY-size.height/2))
+    }
+
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 }
 
@@ -30,14 +48,8 @@ final class SelectionBubble: NSObject {
         panel.hidesOnDeactivate = false
         button.frame = panel.contentView!.bounds
         button.isBordered = false
-        button.wantsLayer = true
-        button.layer?.cornerRadius = 12
-        button.layer?.backgroundColor = NSColor(srgbRed:0.08,green:0.29,blue:0.79,alpha:1).cgColor
         button.attributedTitle = NSAttributedString(string:"说人话",attributes:[
             .foregroundColor:NSColor.white,.font:NSFont.systemFont(ofSize:14,weight:.semibold)])
-        button.image = NSImage(systemSymbolName:"text.bubble",accessibilityDescription:nil)
-        button.imagePosition = .imageLeading
-        button.contentTintColor = .white
         button.target = self
         button.action = #selector(clicked)
         button.toolTip = "将选中文字发给当前模型解释。无法直接读取时会复制选区。"

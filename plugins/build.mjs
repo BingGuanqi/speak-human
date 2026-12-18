@@ -24,7 +24,7 @@ for(const dir of ['codex','claude','dsh','openmirror']) fs.rmSync(resolve(out,di
 for(const file of ['speak-human-codex.zip','speak-human-claude.zip','speak-human.ommplugin']) fs.rmSync(resolve(out,file),{force:true})
 write('codex/.agents/plugins/marketplace.json',marketplace)
 const root='codex/plugins/speak-human'
-const codexMetadata={...metadata,version:'0.4.0',description:'在 macOS 的 Codex 中划词点击「说人话」。包含随会话启动的本地辅助进程。'}
+const codexMetadata={...metadata,version:'0.4.1',description:'在 macOS 的 Codex 中划词点击「说人话」。包含随会话启动的本地辅助进程。'}
 const binary='SpeakHumanSelection'
 const nativePath='plugins/speak-human/'+binary
 if(process.argv.includes('--sync-native')) fs.copyFileSync('build/native/'+binary,nativePath)

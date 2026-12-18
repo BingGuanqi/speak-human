@@ -144,6 +144,9 @@ final class Engine {
             task.arguments = ["exec","--ignore-user-config","--skip-git-repo-check","--ephemeral",
                               "-s","read-only","--disable","shell_tool","--disable","apps","--disable","in_app_browser",
                               "-c","web_search=\"disabled\"","-c","model_reasoning_effort=\"low\"","--json"] + route.args + ["-"]
+            #if SELECTION_PLUGIN
+            task.arguments?.insert(contentsOf:["--disable","plugins"],at:1)
+            #endif
             var env = ProcessInfo.processInfo.environment
             let payload: Data
             switch route.id {

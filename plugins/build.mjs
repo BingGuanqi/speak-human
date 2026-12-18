@@ -24,8 +24,18 @@ for(const dir of ['codex','claude','dsh','openmirror']) fs.rmSync(resolve(out,di
 for(const file of ['speak-human-codex.zip','speak-human-claude.zip','speak-human.ommplugin']) fs.rmSync(resolve(out,file),{force:true})
 write('codex/.agents/plugins/marketplace.json',marketplace)
 const root='codex/plugins/speak-human'
-write(root+'/plugin.json',{$schema:'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',...metadata,extensions:{'com.openai':{interface:ui}}})
-write(root+'/.codex-plugin/plugin.json',{...metadata,interface:ui,skills:'./skills/'})
+const codexMetadata={...metadata,version:'0.4.0',description:'在 macOS 的 Codex 中划词点击「说人话」。包含随会话启动的本地辅助进程。'}
+const binary='SpeakHumanSelection'
+const nativePath='plugins/speak-human/'+binary
+if(process.argv.includes('--sync-native')) fs.copyFileSync('build/native/'+binary,nativePath)
+fs.mkdirSync(resolve(out,root),{recursive:true})
+fs.copyFileSync(nativePath,resolve(out,root,binary))
+fs.chmodSync(resolve(out,root,binary),0o755)
+write(root+'/mcp.json',{$schema:'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json',mcpServers:{
+  'speak-human-selection':{type:'stdio',command:'./'+binary}
+}})
+write(root+'/plugin.json',{$schema:'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',...codexMetadata,extensions:{'com.openai':{interface:ui}}})
+write(root+'/.codex-plugin/plugin.json',{...codexMetadata,interface:ui,skills:'./skills/'})
 write('claude/speak-human/.claude-plugin/plugin.json',metadata)
 write('claude/.claude-plugin/marketplace.json',{name:marketplace.name,owner:metadata.author,plugins:[{name,source:'./speak-human',description}]})
 for(const dir of [root,'claude/speak-human']){
@@ -54,7 +64,7 @@ const files = new Map([
   ['.agents/plugins/marketplace.json',catalog],
   ['.claude-plugin/marketplace.json',{name:catalog.name,owner:metadata.author,plugins:[{name,source:'./plugins/speak-human',description}]}]
 ])
-for (const file of ['plugin.json','.codex-plugin/plugin.json','skills/speak-human/SKILL.md','skills/speak-human/agents/openai.yaml']) {
+for (const file of ['plugin.json','mcp.json','.codex-plugin/plugin.json','skills/speak-human/SKILL.md','skills/speak-human/agents/openai.yaml']) {
   files.set('plugins/speak-human/'+file,fs.readFileSync(resolve(out,root,file),'utf8'))
 }
 files.set('plugins/speak-human/.claude-plugin/plugin.json',metadata)

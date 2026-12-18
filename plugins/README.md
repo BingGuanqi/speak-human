@@ -1,6 +1,6 @@
 # Speak Human 宿主插件
 
-插件在当前会话中工作，使用宿主选择的模型。无需启动桌面版，不读取桌面版的密钥、线路或剪贴板。建议先在同一个会话里选一句技术回复试用。需要带出私有日志时先脱敏。
+对话内技能使用宿主选择的模型。Codex 另有独立划词入口，使用本机 Codex 登录。无需安装 Speak Human 桌面版。建议先在同一个会话里选一句技术回复试用。需要带出私有日志时先脱敏。
 
 ## 安装和使用
 
@@ -15,6 +15,18 @@
 | Claude Code | 启动新会话，在斜杠菜单搜索 speak-human，或输入「用 speak-human 技能帮我回一句」。 |
 
 在 Open Mirror 里使用 DSH 模型时，可以只装 DSH ACP 版本。Open Mirror 插件独立提供 `speak_human_guide` 工具，若模型没有主动触发，可点名调用该工具。它向新会话注册一条触发说明，需要 `kernel.agent-instructions` 权限。工具只接收模式，不请求线程读写或拦截发送权限。会话卡片显示规则加载状态，最终答案由当前模型生成。宿主对工具和指令的支持可能因 Provider 不同而变化。
+
+## Codex 划词
+
+Codex 插件 0.4.0 内置 macOS 14+ 通用可执行文件 SpeakHumanSelection，支持 Apple Silicon 和 Intel。仅在支持本地 stdio MCP 的环境使用。其他平台建议安装独立 Skill。二进制使用本地签名，未做 Apple 公证。
+
+- 打开新会话后，Codex 启动插件进程。拖选或双击可显示浮动按钮，滚动、点别处或等待九秒会隐藏。按钮独立于原生菜单。按手势显示，拖动非文字时也可能出现。
+- 点击才读取选区。辅助功能不可用时按系统提示授权并重新划词。若 Codex 没有提供选区，会尝试向它发送复制命令，并读取变更后的剪贴板。请避免同时复制其他内容。请勿选取敏感信息。
+- 插件将最多 24,000 个 UTF-16 单元的选区与规则发送给本机 Codex 的临时只读会话，不带原会话的上下文、模型设置或桌面版线路。可能消耗订阅额度。关闭结果窗口取消请求。
+- 若没有按钮，确认已安装 0.4.0、开启本地 MCP 服务并新建会话。可以让 Codex 调用 `selection_status` 查看状态。codex 表示找到 CLI，accessibility 表示辅助功能已授权，owner 和 monitor 表示当前进程负责显示按钮。多个进程中只有一个负责显示。
+- 所有相关 MCP 连接关闭后进程退出。不创建开机启动项。禁用插件或其 speak-human-selection 服务并关闭原有会话即可停止。
+
+从源码重建需在 Mac 上先执行 `bash plugins/codex/build.sh`，再执行 `node plugins/build.mjs --sync-native --sync`。执行 `python3 tests/codex-selection.py` 用临时配置验证自动拉起和多进程交接。测试真实模型会消耗额度，使用 `swiftc -D SELECTION_PLUGIN desktop/{Routes,Direct,Engine}.swift tests/SelectionLive.swift -o build/selection-live && build/selection-live`。
 
 ## 六个用法
 

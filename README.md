@@ -18,22 +18,24 @@ AI 解释了半天，你还是不知道这个 Bug 是怎么来的？在当前对
 
 ## 快速安装
 
-Skill 和插件任选一种即可。两者都使用当前会话的模型，无需启动 Mac App。
+只想在对话里提问，Skill 和插件任选一种。想在 macOS 的 Codex 里划词直接点「说人话」，安装 Codex 插件即可，无需安装或启动 Speak Human App。
 
 | 使用环境 | 安装方式 | 新会话中试一句 |
 |---|---|---|
 | 支持 Agent Skills 的客户端 | [下载 Skill](https://github.com/BingGuanqi/speak-human/releases/latest/download/speak-human-skill.zip)，解压后将整个 `speak-human` 文件夹放进客户端的 skills 目录，例如 `~/.agents/skills/` 或 `~/.claude/skills/` | 说人话，上面要我做什么？ |
-| Codex | 复制下方两行命令 | `$speak-human:speak-human 哪些结论有证据？` |
+| Codex | 复制下方两行命令 | 拖选文字，点击「说人话」，或输入 `$speak-human:speak-human 哪些结论有证据？` |
 | Claude Code | 复制下方两行命令 | `/speak-human:speak-human 帮我回一句` |
 | DSH | [下载 tgz](https://github.com/BingGuanqi/speak-human/releases/download/v0.3.0/dsh-speak-human-0.3.0.tgz)，在下载目录执行下方命令 | Web 中输入 `/speak-human` |
 | Open Mirror | [下载插件](https://github.com/BingGuanqi/speak-human/releases/latest/download/speak-human.ommplugin)，设置 → 个人 → 插件 → 我的插件 → 从文件安装，启用 | 说人话，这里要我拍板什么？ |
 
-**Codex**
+**Codex（划词功能适用于 macOS 14+）**
 
 ```sh
 codex plugin marketplace add https://github.com/BingGuanqi/speak-human.git
 codex plugin add speak-human@bingguanqi-speak-human
 ```
+
+安装后打开新的本地 Codex 会话。拖选或双击文字，点击鼠标旁的蓝色 **说人话** 按钮。首次按系统提示允许辅助功能。插件内置的本地组件随会话运行，点击才读取选区并交给 Codex 自带的命令行工具。无法直接读取时会尝试复制，可能替换剪贴板。[工作方式和故障排查](plugins/README.md#codex-划词)
 
 **Claude Code**
 
@@ -54,7 +56,7 @@ dsh plugin --profile web add ./dsh-speak-human-0.3.0.tgz --ignore-scripts
 
 ## 在 Mac 上用
 
-打开 `build/Speak Human.app`，在系统设置 → 隐私与安全性 → 辅助功能中允许 Speak Human。回到 Codex 拖选文字，点击旁边的 **说人话** 浮动按钮，直接用桌面版当前线路解释。这个按钮由 Mac App 提供，单独安装 Skill 或插件不会显示。无法直接读取选区时会尝试复制，可能替换剪贴板。
+打开 `build/Speak Human.app`，在系统设置 → 隐私与安全性 → 辅助功能中允许 Speak Human。回到 Codex 拖选文字，点击旁边的 **说人话** 浮动按钮，直接用桌面版当前线路解释。如果已安装 Codex 划词插件，可在 Mac App 菜单栏里关闭「Codex 划词按钮」，避免重复。无法直接读取选区时会尝试复制，可能替换剪贴板。
 
 也可以复制一段文字后按 **⌥ ⇧ V**。检查原文，按 **⌘ ↵** 开始解释。也支持 **⌥ ⇧ S** 直接划词、macOS 服务和 Chrome 右键菜单。
 
@@ -94,7 +96,7 @@ fi
 
 ## 边界
 
-由当前会话的模型解释消息，无需另配 API。模型会看到你提供的内容，请先去掉密钥和不适合共享的日志。原文仍在对话中，需要转交给另一个 Agent 时可以回看。解释不会自动检查代码、重跑测试或给同事发消息。
+对话内技能使用当前会话模型。划词解释单独调用 Codex，使用本机登录，模型可能与对话不同。模型会看到你提供的内容，请先去掉密钥和不适合共享的日志。原文仍在对话中，需要转交给另一个 Agent 时可以回看。解释不会自动检查代码、重跑测试或给同事发消息。
 
 修改提示词后可用[场景测试](evals.md)复查。重点检查有没有改变原意，尤其是事实、推测、承诺和责任归属。
 

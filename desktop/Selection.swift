@@ -9,6 +9,8 @@ final class SelectionBubble: NSObject {
                         styleMask:[.borderless,.nonactivatingPanel],backing:.buffered,defer:false)
     let button = SelectionButton()
     private var monitor: Any?
+    private var keys: Any?
+    var monitoring: Bool { monitor != nil }
     private var timer: Timer?
     private var origin: NSPoint?
     private var pid: pid_t?
@@ -42,6 +44,12 @@ final class SelectionBubble: NSObject {
         panel.contentView?.addSubview(button)
     }
 
+    func startPlugin() {
+        enabled = true
+        update()
+        NSWorkspace.shared.notificationCenter.addObserver(self,selector:#selector(switched(_:)),
+            name:NSWorkspace.didActivateApplicationNotification,object:nil)
+    }
     func install(_ menu:NSMenu) {
         let item = menu.insertItem(withTitle:"Codex 划词按钮",action:#selector(toggle(_:)),keyEquivalent:"",at:1)
         item.target = self
@@ -60,8 +68,12 @@ final class SelectionBubble: NSObject {
     private func update() {
         hide()
         if let monitor { NSEvent.removeMonitor(monitor); self.monitor = nil }
+        if let keys { NSEvent.removeMonitor(keys); self.keys = nil }
         guard enabled else { return }
-        monitor = NSEvent.addGlobalMonitorForEvents(matching:[.leftMouseDown,.leftMouseUp,.rightMouseDown,.scrollWheel,.keyDown]) { [weak self] e in
+        keys = NSEvent.addGlobalMonitorForEvents(matching:.keyDown) { [weak self] _ in
+            if self?.pid != nil { self?.hide() }
+        }
+        monitor = NSEvent.addGlobalMonitorForEvents(matching:[.leftMouseDown,.leftMouseUp,.rightMouseDown,.scrollWheel]) { [weak self] e in
             self?.handle(e)
         }
     }
@@ -84,16 +96,18 @@ final class SelectionBubble: NSObject {
             if pid != nil || origin != nil { hide() }
             return
         }
-        let point = NSEvent.mouseLocation
-        switch event.type {
+        gesture(event.type,point:NSEvent.mouseLocation,clicks:event.type == .leftMouseUp ? event.clickCount : 0,target:host.processIdentifier)
+    }
+    func gesture(_ type:NSEvent.EventType,point:NSPoint,clicks:Int,target:pid_t) {
+        switch type {
         case .leftMouseDown:
             hide()
             origin = point
         case .leftMouseUp:
             defer { origin = nil }
-            guard let start = origin, Self.triggered(start,point,event.clickCount),
+            guard let start = origin, Self.triggered(start,point,clicks),
                   let screen = NSScreen.screens.first(where:{$0.frame.contains(point)}) else { return }
-            pid = host.processIdentifier
+            pid = target
             panel.setFrameOrigin(Self.position(point,screen.visibleFrame,panel.frame.size))
             panel.orderFrontRegardless()
             timer = Timer.scheduledTimer(withTimeInterval:9,repeats:false) { [weak self] _ in self?.hide() }
@@ -105,7 +119,7 @@ final class SelectionBubble: NSObject {
         guard let target = pid, NSWorkspace.shared.frontmostApplication?.processIdentifier == target else { hide(); return }
         hide()
         guard AXIsProcessTrusted() else {
-            error("请在系统设置 → 隐私与安全性 → 辅助功能中允许 Speak Human，然后重新划词。")
+            error("请在系统设置 → 隐私与安全性 → 辅助功能中允许 \(ProcessInfo.processInfo.processName)，然后重新划词。")
             let key = kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String
             _ = AXIsProcessTrustedWithOptions([key:true] as CFDictionary)
             return

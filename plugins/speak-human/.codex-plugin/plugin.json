@@ -1,7 +1,7 @@
 {
   "name": "speak-human",
-  "version": "0.3.0",
-  "description": "把技术消息讲成人话，区分证据、决策和待办。",
+  "version": "0.4.0",
+  "description": "在 macOS 的 Codex 中划词点击「说人话」。包含随会话启动的本地辅助进程。",
   "author": {
     "name": "Speak Human"
   },

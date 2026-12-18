@@ -16,7 +16,7 @@ for(const dir of ['.agents/plugins','.claude-plugin']){
   const src=catalog.plugins[0].source
   assert.equal(fs.readFileSync((src.path??src)+'/skills/speak-human/SKILL.md','utf8'),source)
 }
-const version=JSON.parse(fs.readFileSync('plugins/speak-human/plugin.json')).version
+const version=JSON.parse(fs.readFileSync('plugins/speak-human/.claude-plugin/plugin.json')).version
 assert.equal(read('tar','-xOf','dsh-speak-human-'+version+'.tgz','package/instructions.md'),body)
 const {apply}=await import(out+'/dsh/index.js')
 let provider
@@ -26,3 +26,11 @@ assert.equal((await provider.get('speak-human')).content,body)
 assert.equal((await import(out+'/openmirror/dist/rules.js')).rules,body)
 await import(out+'/openmirror/dist/index.js')
 console.log('PASS Skill, both marketplaces, DSH provider and Open Mirror rules')
+const server=JSON.parse(read('unzip','-p','speak-human-codex.zip','speak-human/mcp.json')).mcpServers['speak-human-selection']
+assert.equal(server.type,'stdio')
+assert.equal(server.command,'./SpeakHumanSelection')
+const native='speak-human/SpeakHumanSelection'
+assert.deepEqual(execFileSync('unzip',['-p','speak-human-codex.zip',native],{cwd:out}),fs.readFileSync('plugins/'+native))
+assert(fs.statSync('plugins/'+native).mode & 0o111)
+assert(!read('unzip','-Z1','speak-human-claude.zip').includes('SpeakHumanSelection'))
+console.log('PASS bundled Codex selection executable and Claude package isolation')

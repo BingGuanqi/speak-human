@@ -17,6 +17,20 @@ import AppKit
                 precondition(screen.contains(frame))
             }
         }
+        let pt = NSPoint(x:NSScreen.main!.visibleFrame.midX,y:NSScreen.main!.visibleFrame.midY)
+        bubble.gesture(.leftMouseDown,point:pt,clicks:1,target:-1)
+        bubble.gesture(.leftMouseUp,point:pt,clicks:1,target:-1)
+        precondition(!bubble.panel.isVisible)
+        bubble.gesture(.leftMouseDown,point:pt,clicks:1,target:-1)
+        bubble.gesture(.leftMouseUp,point:NSPoint(x:pt.x+80,y:pt.y),clicks:1,target:-1)
+        precondition(bubble.panel.isVisible)
+        bubble.button.performClick(nil)
+        precondition(!bubble.panel.isVisible) // stale target rejected
+        bubble.gesture(.leftMouseDown,point:pt,clicks:2,target:-1)
+        bubble.gesture(.leftMouseUp,point:pt,clicks:2,target:-1)
+        precondition(bubble.panel.isVisible)
+        bubble.gesture(.scrollWheel,point:pt,clicks:0,target:-1)
+        precondition(!bubble.panel.isVisible)
         print("PASS native selection button, drag, double click, screen edges")
     }
 }

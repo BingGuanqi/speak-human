@@ -9,7 +9,7 @@
 使用 Node.js 22+、npm、zip、unzip 和 tar。在仓库根目录执行以下命令。
 
 ```sh
-node plugins/build.mjs --portable --sync
+node plugins/build.mjs --sync
 node tests/packages.mjs
 git diff
 ```

@@ -20,4 +20,3 @@ jobs:
           sha256sum --check SHA256SUMS
           for file in *.zip; do unzip -tq "$file"; done
           tar tzf dsh-speak-human-*.tgz
-          jq -e '.format == "open-mirror-plugin"' speak-human.ommplugin

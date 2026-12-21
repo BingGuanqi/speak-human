@@ -23,9 +23,7 @@ let provider
 apply({skills:{registerProvider(fn){provider=fn()}}})
 assert.equal((await provider.list())[0].name,'speak-human')
 assert.equal((await provider.get('speak-human')).content,body)
-assert.equal((await import(out+'/openmirror/dist/rules.js')).rules,body)
-await import(out+'/openmirror/dist/index.js')
-console.log('PASS Skill, both marketplaces, DSH provider and Open Mirror rules')
+console.log('PASS Skill, both marketplaces, DSH provider')
 const server=JSON.parse(read('unzip','-p','speak-human-codex.zip','speak-human/mcp.json')).mcpServers['speak-human-selection']
 assert.equal(server.type,'stdio')
 assert.equal(server.command,'./SpeakHumanSelection')

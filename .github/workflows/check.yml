@@ -12,6 +12,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node plugins/build.mjs --portable
+      - run: node plugins/build.mjs
       - run: node tests/packages.mjs
       - run: bash -n plugins/install.command

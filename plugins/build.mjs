@@ -20,8 +20,8 @@ const marketplace={name:'speak-human-local',interface:{displayName:'Speak Human'
   {name,source:{source:'local',path:'./plugins/speak-human'},policy:{installation:'AVAILABLE',authentication:'ON_INSTALL'},category:'Productivity'}
 ]}
 // Only rebuild generated subdirectories. Keep the source stable for marketplace users.
-for(const dir of ['codex','claude','dsh','openmirror']) fs.rmSync(resolve(out,dir),{recursive:true,force:true})
-for(const file of ['speak-human-codex.zip','speak-human-claude.zip','speak-human.ommplugin']) fs.rmSync(resolve(out,file),{force:true})
+for(const dir of ['codex','claude','dsh']) fs.rmSync(resolve(out,dir),{recursive:true,force:true})
+for(const file of ['speak-human-codex.zip','speak-human-claude.zip']) fs.rmSync(resolve(out,file),{force:true})
 write('codex/.agents/plugins/marketplace.json',marketplace)
 const root='codex/plugins/speak-human'
 const codexMetadata={...metadata,version:'0.4.1',description:'在 macOS 的 Codex 中划词点击「说人话」。包含随会话启动的本地辅助进程。'}
@@ -53,11 +53,6 @@ write('dsh/cordis.patch.yml','- insert:\n    - id: '+dsh+'\n      name: '+dsh+'\
 write('dsh/instructions.md',rules)
 fs.copyFileSync('plugins/dsh/index.js',out+'/dsh/index.js')
 run('npm',['pack','--ignore-scripts','--offline','--silent','--pack-destination',out],out+'/dsh')
-const om='user.speak-human'
-write('openmirror/package.json',{name:om,version,description,type:'module',main:'./dist/index.js',exports:{'.':'./dist/index.js','./client':'./dist/client.js'},dsh:{bundle:{patch:'./cordis.patch.yml'},client:{platform:'web'}},openMirror:{title:ui.displayName,permissions:['kernel.agent-instructions']}})
-write('openmirror/cordis.patch.yml','- insert:\n    - id: '+om+'\n      name: ./dist/index.js\n')
-write('openmirror/dist/rules.js','export const rules = '+JSON.stringify(rules)+'\n')
-for(const f of ['index.js','client.js']) fs.copyFileSync('plugins/openmirror/'+f,out+'/openmirror/dist/'+f)
 // GitHub marketplace clients copy the plugin directory without its parent.
 const catalog = {...marketplace,name:'bingguanqi-speak-human'}
 const files = new Map([
@@ -78,12 +73,9 @@ for (const [file,data] of files) {
 }
 fs.rmSync(out+'/speak-human-skill.zip',{force:true})
 run('zip',['-q',out+'/speak-human-skill.zip','speak-human/SKILL.md','speak-human/agents/openai.yaml'],resolve('skills'))
-if(process.argv.includes('--portable')) process.exit(0)
-run('openmirror',['plugin','validate','--json','openmirror'])
-run('openmirror',['plugin','pack','openmirror','--out',out+'/speak-human.ommplugin'])
-const packages=['speak-human-skill.zip','speak-human-codex.zip','speak-human-claude.zip',dsh+'-'+version+'.tgz','speak-human.ommplugin']
+const packages=['speak-human-skill.zip','speak-human-codex.zip','speak-human-claude.zip',dsh+'-'+version+'.tgz']
 const kit='speak-human-plugins.zip'
 fs.rmSync(out+'/'+kit,{force:true})
-run('zip',['-qr',kit,'codex','claude',packages[3],packages[4],'安装插件.command'])
+run('zip',['-qr',kit,'codex','claude',packages[3],'安装插件.command'])
 const {createHash}=await import('node:crypto')
 write('SHA256SUMS',[...packages,kit].map(file=>createHash('sha256').update(fs.readFileSync(resolve(out,file))).digest('hex')+'  '+file+'\n').join(''))

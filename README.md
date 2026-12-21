@@ -26,7 +26,6 @@ AI 解释了半天，你还是不知道这个 Bug 是怎么来的？在当前对
 | Codex | 复制下方两行命令 | 拖选文字，点击「说人话」，或输入 `$speak-human:speak-human 哪些结论有证据？` |
 | Claude Code | 复制下方两行命令 | `/speak-human:speak-human 帮我回一句` |
 | DSH | [下载 tgz](https://github.com/BingGuanqi/speak-human/releases/download/v0.3.0/dsh-speak-human-0.3.0.tgz)，在下载目录执行下方命令 | Web 中输入 `/speak-human` |
-| Open Mirror | [下载插件](https://github.com/BingGuanqi/speak-human/releases/latest/download/speak-human.ommplugin)，设置 → 个人 → 插件 → 我的插件 → 从文件安装，启用 | 说人话，这里要我拍板什么？ |
 
 **Codex（划词功能适用于 macOS 14+）**
 
